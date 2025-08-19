@@ -23,10 +23,10 @@ Proyecto completo de CV/Profile online con Angular 19 (frontend) y NestJS (backe
 - [x] Crear endpoint `/api/health` para verificar backend
 - [x] Configurar CORS y middlewares
 
-### Fase 4 – Deploy
-- [ ] Configurar scripts `npm run build:all` y `npm run start:prod`
-- [ ] Preparar deploy en servidor Linux con PM2 o Docker
-- [ ] Configurar subdominio `cv.dihops.com`
+### Fase 4 – Deploy ✅
+- [x] Configurar scripts `npm run build:all` y `npm run start:prod`
+- [x] Preparar deploy en servidor Linux con PM2 o Docker
+- [x] Configurar subdominio `cv.dihops.com`
 
 ### Fase 5 – Extensiones futuras
 - [ ] Crear API de contacto `/api/contact`
@@ -78,7 +78,8 @@ edher_profile_CV/
 - **Backend:** NestJS configurado con SPA fallback y endpoint de health
 - **Integración:** Backend sirve correctamente el frontend Angular
 - **Rutas:** Configuración de rutas corregida, sin bucles infinitos
-- **Próximo paso:** Implementar contenido en los componentes y preparar deploy
+- **Deploy:** Configuración completa para producción (PM2, Docker, Nginx)
+- **Próximo paso:** Implementar funcionalidades avanzadas o proceder al deploy
 
 ## 🌿 Estrategia de Ramas
 - **main:** Rama principal con implementaciones estables
