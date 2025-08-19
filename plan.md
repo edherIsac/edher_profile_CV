@@ -85,3 +85,19 @@ edher_profile_CV/
 - **fase-2-content:** Implementación de contenido base (About, Skills, Experience, Projects, Contact)
 - **fase-4-deploy:** Configuración de scripts de build y deploy
 - **fase-5-extensions:** Funcionalidades futuras (API de contacto, dashboard)
+
+### 📝 Historial de Commits
+- **Commit inicial (e4d9264):** Setup inicial del proyecto CV Profile Online
+  - Configuración completa de Angular 19 con Tailwind CSS
+  - Configuración completa de NestJS con SPA fallback
+  - Estructura de componentes base implementada
+  - Integración backend-frontend funcionando
+  - Problemas críticos resueltos (Zone.js, tipos, rutas)
+  - Fases 1 y 3 completadas
+
+### 🔄 Flujo de Trabajo
+1. **main:** Mantener siempre estable, solo merges de ramas completadas
+2. **fase-2-content:** Desarrollar contenido de componentes
+3. **fase-4-deploy:** Configurar scripts de build y deploy
+4. **fase-5-extensions:** Implementar funcionalidades avanzadas
+5. **Merge:** Integrar cada fase completada a main
