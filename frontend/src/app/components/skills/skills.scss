@@ -1,0 +1,26 @@
+.skill-category {
+  @apply text-center;
+}
+
+.skill-item {
+  @apply flex flex-col items-center space-y-3 cursor-pointer;
+  
+  &:hover {
+    .w-16 {
+      @apply transform scale-110;
+    }
+  }
+}
+
+.skill-item[data-tech] {
+  position: relative;
+  
+  &::before {
+    content: attr(data-tech);
+    @apply absolute -top-12 left-1/2 transform -translate-x-1/2 bg-hover-detail text-text-primary px-3 py-1 rounded-lg text-sm font-roboto-mono opacity-0 transition-opacity duration-300 pointer-events-none whitespace-nowrap;
+  }
+  
+  &:hover::before {
+    @apply opacity-100;
+  }
+}

@@ -1,0 +1,23 @@
+.typing-animation {
+  @apply border-r-2 border-secondary pr-1;
+  animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #64FFDA; }
+}
+
+.hero-avatar {
+  @apply relative;
+  
+  &::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-gradient-to-br from-secondary to-blue-400 opacity-20 blur-xl;
+  }
+}

@@ -1,0 +1,13 @@
+.project-card {
+  @apply transition-all duration-300;
+  
+  &:hover {
+    .bg-gradient-to-br {
+      @apply from-secondary to-blue-500;
+    }
+  }
+}
+
+.project-card .bg-gradient-to-br {
+  @apply transition-all duration-300;
+}

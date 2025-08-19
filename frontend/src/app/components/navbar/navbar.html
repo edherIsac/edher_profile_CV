@@ -1,0 +1,61 @@
+<nav class="fixed top-0 left-0 right-0 z-50 bg-primary bg-opacity-95 backdrop-blur-md border-b border-gray-800">
+  <div class="container-custom">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
+          <span class="text-primary font-bold text-lg">E</span>
+        </div>
+        <span class="text-text-primary font-poppins font-semibold text-xl">
+          Edher
+        </span>
+      </div>
+      
+      <!-- Navegación desktop -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#hero" class="nav-link">Inicio</a>
+        <a href="#skills" class="nav-link">Habilidades</a>
+        <a href="#experience" class="nav-link">Experiencia</a>
+        <a href="#projects" class="nav-link">Proyectos</a>
+        <a href="#contact" class="nav-link">Contacto</a>
+      </div>
+      
+      <!-- Botón de contacto -->
+      <div class="hidden md:block">
+        <a href="#contact" class="btn-primary text-sm px-4 py-2">
+          Contáctame
+        </a>
+      </div>
+      
+      <!-- Botón móvil -->
+      <button class="md:hidden text-text-primary hover:text-secondary transition-colors duration-300" 
+              (click)="toggleMobileMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      
+    </div>
+    
+    <!-- Menú móvil -->
+    <div class="md:hidden" [class.hidden]="!isMobileMenuOpen">
+      <div class="py-4 space-y-4 border-t border-gray-800">
+        <a href="#hero" class="mobile-nav-link" (click)="closeMobileMenu()">Inicio</a>
+        <a href="#skills" class="mobile-nav-link" (click)="closeMobileMenu()">Habilidades</a>
+        <a href="#experience" class="mobile-nav-link" (click)="closeMobileMenu()">Experiencia</a>
+        <a href="#projects" class="mobile-nav-link" (click)="closeMobileMenu()">Proyectos</a>
+        <a href="#contact" class="mobile-nav-link" (click)="closeMobileMenu()">Contacto</a>
+        <div class="pt-4">
+          <a href="#contact" class="btn-primary w-full text-center block" (click)="closeMobileMenu()">
+            Contáctame
+          </a>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</nav>
+
+<!-- Espaciador para el contenido -->
+<div class="h-16"></div>

@@ -1,0 +1,14 @@
+form input:focus,
+form textarea:focus {
+  @apply ring-2 ring-secondary ring-opacity-50;
+}
+
+.contact-info-item {
+  @apply transition-all duration-300;
+  
+  &:hover {
+    .bg-secondary {
+      @apply bg-opacity-30;
+    }
+  }
+}

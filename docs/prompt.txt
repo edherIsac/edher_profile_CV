@@ -1,0 +1,90 @@
+Quiero que generes un proyecto completo con:
+
+## 🔹 Frontend (Angular 19)
+- Una aplicación en **Angular 19** que sea mi **profile / CV online**.
+- Soy desarrollador, así que la página debe ser **limpia, profesional y con referencias a tecnología**.
+- Debe tener diseño **responsive** y estar optimizada para ser servida desde un backend NestJS.
+
+### Secciones del frontend:
+1. **Hero/About me**: foto, nombre, rol (ej. Desarrollador Fullstack), breve descripción, efecto typing en el título (ej. "Fullstack Developer | Backend | Frontend").
+2. **Skills**: lista de tecnologías con íconos:
+   - Node.js, MySQL, Angular, MongoDB, HTML, SCSS, Python, C#, Linux, Windows Server, Android, Flutter, ReactJS, React Native.
+3. **Experience**: timeline o cards con mis trabajos/proyectos destacados.
+4. **Projects/Portfolio**: tarjetas con proyectos, links y screenshots.
+5. **Contact**: links a email, LinkedIn, GitHub, etc.
+
+### Estilos frontend:
+- Usar **Angular Material** o **TailwindCSS**.
+- Animaciones suaves con `@angular/animations`.
+- Navbar fija con scroll hacia secciones.
+- Footer con copyright.
+
+### Paleta de colores:
+- **Primario:** #0A192F (azul oscuro, fondo principal)
+- **Secundario:** #64FFDA (verde agua, acentos/íconos)
+- **Texto principal:** #E6F1FF (blanco suave)
+- **Texto secundario:** #8892B0 (gris azulado)
+- **Hover/detalles:** #112240 (azul intermedio)
+
+### Tipografía:
+- **Titulares:** Poppins
+- **Texto cuerpo:** Roboto Mono
+
+---
+
+## 🔹 Backend (NestJS)
+- Un servidor en **NestJS** que:
+  - Sirva el **build de Angular** como SPA (single-page app).
+  - Tenga una ruta raíz `/` que entregue el `index.html` de Angular.
+  - Permita crecer con **módulos API** (ejemplo: `/api/contact` en el futuro).
+  - Incluya **CORS habilitado** para permitir futuras integraciones.
+  - Esté preparado para deploy en un servidor Linux con **PM2 o Docker**.
+
+### Configuración backend:
+- NestJS debe servir el contenido estático de Angular desde `dist/cv-profile/`.
+- Script de build:
+  - `npm run build:all` → hace build de Angular y luego copia los archivos a NestJS `public/`.
+- Archivo `main.ts` debe servir Angular como fallback para todas las rutas que no sean `/api/*`.
+
+---
+
+## 🔹 Estructura esperada del proyecto
+- `frontend/` → Angular 19 app  
+- `backend/` → NestJS app  
+- `plan.md` → archivo de planificación del proyecto  
+
+---
+
+## 🔹 plan.md (control de fases)
+El archivo `plan.md` debe incluir las fases del proyecto, por ejemplo:
+
+### Fase 1 – Setup inicial
+- Crear monorepo con Angular (frontend) y NestJS (backend).
+- Configurar estilos, tipografías y paleta de colores.
+- Crear estructura de componentes en Angular.
+
+### Fase 2 – Contenido base
+- Implementar secciones About, Skills, Experience, Projects y Contact.
+- Añadir datos de muestra para cada sección.
+
+### Fase 3 – Integración backend
+- Configurar NestJS para servir Angular.
+- Habilitar fallback para SPA en rutas desconocidas.
+- Crear endpoint `/api/health` para verificar backend.
+
+### Fase 4 – Deploy
+- Configurar scripts `npm run build:all` y `npm run start:prod`.
+- Preparar deploy en servidor Linux con PM2 o Docker.
+- Configurar subdominio `cv.dihops.com`.
+
+### Fase 5 – Extensiones futuras
+- Crear API de contacto `/api/contact`.
+- Posible integración de un dashboard para administrar proyectos.
+- Mejorar SEO y performance (Angular Universal / SSR opcional).
+
+---
+
+## 🔹 Resultado esperado
+- Proyecto con Angular + NestJS funcionando en conjunto.
+- `plan.md` con fases claras para guiar los avances.
+- Listo para desplegar en `cv.dihops.com` y luego crecer con más funcionalidades.

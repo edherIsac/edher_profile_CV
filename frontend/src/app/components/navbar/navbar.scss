@@ -1,0 +1,16 @@
+.nav-link {
+  @apply text-text-secondary hover:text-secondary transition-colors duration-300 font-medium relative;
+  
+  &::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300;
+  }
+  
+  &:hover::after {
+    @apply w-full;
+  }
+}
+
+.mobile-nav-link {
+  @apply block text-text-secondary hover:text-secondary transition-colors duration-300 font-medium py-2 px-4 rounded-lg hover:bg-hover-detail;
+}
