@@ -24,3 +24,11 @@
     @apply opacity-100;
   }
 }
+
+.skill-card {
+  @apply bg-hover-detail p-4 rounded-xl text-center hover:border hover:border-secondary transition-all duration-300 hover:transform hover:scale-105;
+}
+
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-600 { animation-delay: 600ms; }

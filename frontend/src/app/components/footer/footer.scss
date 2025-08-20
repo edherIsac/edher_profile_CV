@@ -1,0 +1,11 @@
+.footer-social-link {
+  @apply w-10 h-10 bg-hover-detail rounded-lg flex items-center justify-center text-secondary hover:bg-secondary hover:text-primary transition-all duration-300 border border-gray-800 hover:border-secondary;
+}
+
+.footer-link {
+  @apply text-text-secondary hover:text-secondary transition-colors duration-300;
+}
+
+.footer-scroll-top {
+  @apply flex flex-col items-center p-3 bg-hover-detail rounded-lg text-secondary hover:bg-secondary hover:text-primary transition-all duration-300 border border-gray-800 hover:border-secondary;
+}

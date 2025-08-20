@@ -10,6 +10,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px; // Para compensar el navbar fijo
   }
   
   body {
@@ -44,6 +45,23 @@
   a {
     @apply text-secondary hover:text-text-primary transition-colors duration-300;
   }
+  
+  // Mejorar el scroll
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-primary;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary bg-opacity-50 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary;
+  }
 }
 
 // Componentes personalizados
@@ -67,6 +85,125 @@
   .container-custom {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+  
+  // Estilos del navbar
+  .nav-link {
+    @apply text-text-secondary hover:text-secondary transition-colors duration-300 relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  .mobile-nav-link {
+    @apply block px-4 py-2 text-text-primary hover:text-secondary hover:bg-hover-detail transition-colors rounded-lg;
+  }
+  
+  // Estilos de formularios
+  .form-input, .form-textarea {
+    @apply w-full px-4 py-3 bg-hover-detail border border-gray-700 rounded-lg text-text-primary placeholder-text-secondary focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-50 transition-all duration-300;
+  }
+  
+  .form-textarea {
+    @apply resize-none;
+  }
+  
+  // Estilos de enlaces sociales
+  .social-link {
+    @apply flex flex-col items-center space-y-2 p-4 bg-hover-detail rounded-xl border border-gray-800 hover:border-secondary transition-all duration-300 hover:transform hover:scale-105;
+  }
+  
+  .footer-social-link {
+    @apply w-12 h-12 bg-hover-detail rounded-lg flex items-center justify-center text-text-secondary hover:text-secondary hover:bg-secondary hover:bg-opacity-20 transition-all duration-300;
+  }
+  
+  .footer-link {
+    @apply text-text-secondary hover:text-secondary transition-colors duration-300;
+  }
+  
+  // Estilos de filtros
+  .filter-btn {
+    @apply px-6 py-3 bg-hover-detail border-2 border-gray-700 rounded-lg text-text-secondary hover:text-secondary hover:border-secondary transition-all duration-300 font-medium;
+  }
+  
+  .filter-btn.active {
+    @apply bg-secondary text-primary border-secondary shadow-lg transform scale-105;
+  }
+  
+  .filter-btn:hover {
+    @apply border-secondary text-secondary bg-hover-detail;
+  }
+  
+  .filter-btn.active:hover {
+    @apply bg-secondary text-primary border-secondary;
+  }
+  
+  // Estilos de proyectos
+  .project-card {
+    @apply bg-hover-detail rounded-xl border border-gray-800 hover:border-secondary transition-all duration-300 overflow-hidden hover:transform hover:scale-105;
+  }
+  
+  // Estilos de habilidades
+  .skill-card {
+    @apply bg-hover-detail p-4 rounded-xl border border-gray-800 hover:border-secondary transition-all duration-300 text-center hover:transform hover:scale-105;
+  }
+  
+  // Estilos de experiencia
+  .experience-card {
+    @apply bg-hover-detail p-6 rounded-xl border border-gray-800 hover:border-secondary transition-all duration-300;
+  }
+  
+  // Estilos de timeline
+  .timeline-line {
+    @apply absolute left-8 md:left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-secondary to-blue-400;
+  }
+  
+  .timeline-dot {
+    @apply absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-secondary rounded-full border-4 border-primary z-10;
+  }
+  
+  // Estilos de animación de typing
+  .typing-animation {
+    @apply border-r-2 border-secondary pr-1;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  
+  // Estilos de hover effects
+  .hover-glow:hover {
+    animation: pulse-glow 2s infinite;
+  }
+  
+  .hover-float:hover {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  // Utilidades adicionales
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  // Estilos de scrollbar personalizado para Firefox
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.secondary') theme('colors.primary');
+  }
 }
 
 // Utilidades personalizadas
@@ -77,5 +214,139 @@
   
   .glass-effect {
     @apply bg-white bg-opacity-10 backdrop-blur-md border border-white border-opacity-20;
+  }
+}
+
+// Animaciones mejoradas
+@layer components {
+  // Clase base para elementos animables - NO oculta el contenido por defecto
+  .animate-on-scroll {
+    @apply transform translate-y-8 transition-all duration-1000 ease-out;
+    will-change: transform;
+    opacity: 1; /* El contenido siempre es visible */
+  }
+  
+  // Clase que se activa cuando el elemento entra en viewport
+  .animate-on-scroll.animate-triggered {
+    @apply translate-y-0;
+  }
+  
+  // Variantes de animación - todas mantienen opacity: 1
+  .animate-fade-in {
+    @apply transform translate-y-8 transition-all duration-1000 ease-out;
+    opacity: 1;
+  }
+  
+  .animate-fade-in.animate-triggered {
+    @apply translate-y-0;
+  }
+  
+  .animate-slide-up {
+    @apply transform translate-y-8 transition-all duration-1000 ease-out;
+    opacity: 1;
+  }
+  
+  .animate-slide-up.animate-triggered {
+    @apply translate-y-0;
+  }
+  
+  .animate-slide-down {
+    @apply transform -translate-y-8 transition-all duration-1000 ease-out;
+    opacity: 1;
+  }
+  
+  .animate-slide-down.animate-triggered {
+    @apply translate-y-0;
+  }
+  
+  .animate-slide-left {
+    @apply transform -translate-x-8 transition-all duration-1000 ease-out;
+    opacity: 1;
+  }
+  
+  .animate-slide-left.animate-triggered {
+    @apply translate-x-0;
+  }
+  
+  .animate-slide-right {
+    @apply transform translate-x-8 transition-all duration-1000 ease-out;
+    opacity: 1;
+  }
+  
+  .animate-slide-right.animate-triggered {
+    @apply translate-x-0;
+  }
+  
+  .animate-scale-in {
+    @apply transform scale-75 transition-all duration-1000 ease-out;
+    opacity: 1;
+  }
+  
+  .animate-scale-in.animate-triggered {
+    @apply scale-100;
+  }
+  
+  // Delays escalonados
+  .animation-delay-100 { transition-delay: 100ms; }
+  .animation-delay-200 { transition-delay: 200ms; }
+  .animation-delay-300 { transition-delay: 300ms; }
+  .animation-delay-400 { transition-delay: 400ms; }
+  .animation-delay-500 { transition-delay: 500ms; }
+  .animation-delay-600 { transition-delay: 600ms; }
+  .animation-delay-700 { transition-delay: 700ms; }
+  .animation-delay-800 { transition-delay: 800ms; }
+  .animation-delay-900 { transition-delay: 900ms; }
+  .animation-delay-1000 { transition-delay: 1000ms; }
+  
+  // Clases especiales para la primera carga
+  .animate-on-load {
+    @apply translate-y-0;
+    transition: none;
+  }
+  
+  // Clase para elementos que deben aparecer gradualmente
+  .animate-fade-in-slow {
+    @apply opacity-0 transform translate-y-8 transition-all duration-1500 ease-out;
+  }
+  
+  .animate-fade-in-slow.animate-triggered {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+// Keyframes personalizados
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #64FFDA; }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(100, 255, 218, 0.6);
+    transform: scale(1.05);
   }
 }

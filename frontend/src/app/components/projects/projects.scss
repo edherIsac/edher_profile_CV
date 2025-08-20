@@ -1,13 +1,13 @@
+// Estilos específicos de proyectos
 .project-card {
-  @apply transition-all duration-300;
-  
-  &:hover {
-    .bg-gradient-to-br {
-      @apply from-secondary to-blue-500;
-    }
-  }
+  @apply bg-hover-detail rounded-xl border border-gray-800 hover:border-secondary transition-all duration-300 overflow-hidden hover:transform hover:scale-105;
 }
 
-.project-card .bg-gradient-to-br {
-  @apply transition-all duration-300;
+// Los estilos de filtros están en styles.scss global
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

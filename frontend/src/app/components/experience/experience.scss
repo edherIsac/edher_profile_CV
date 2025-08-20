@@ -20,3 +20,21 @@
     }
   }
 }
+
+.experience-card {
+  @apply bg-primary p-6 rounded-xl border border-gray-800 hover:border-secondary transition-all duration-300 hover:transform hover:scale-105;
+}
+
+@media (min-width: 768px) {
+  .experience-card:nth-child(even) {
+    @apply text-right;
+  }
+  
+  .experience-card:nth-child(even) .flex {
+    @apply flex-row-reverse;
+  }
+  
+  .experience-card:nth-child(even) .mr-4 {
+    @apply mr-0 ml-4;
+  }
+}

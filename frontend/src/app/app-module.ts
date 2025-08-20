@@ -1,30 +1,20 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { ReactiveFormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import { HeroComponent } from './components/hero/hero';
-import { SkillsComponent } from './components/skills/skills';
-import { ExperienceComponent } from './components/experience/experience';
-import { ProjectsComponent } from './components/projects/projects';
-import { ContactComponent } from './components/contact/contact';
-import { NavbarComponent } from './components/navbar/navbar';
-import { FooterComponent } from './components/footer/footer';
+import { ComponentsModule } from './components/components-module';
 
 @NgModule({
   declarations: [
-    App,
-    HeroComponent,
-    SkillsComponent,
-    ExperienceComponent,
-    ProjectsComponent,
-    ContactComponent,
-    NavbarComponent,
-    FooterComponent
+    App
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    ReactiveFormsModule,
+    AppRoutingModule,
+    ComponentsModule
   ],
   providers: [],
   bootstrap: [App]

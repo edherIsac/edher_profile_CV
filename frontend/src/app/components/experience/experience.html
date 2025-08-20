@@ -1,141 +1,74 @@
-<section id="experience" class="section-padding bg-primary">
+<section id="experience" class="section-padding bg-hover-detail">
   <div class="container-custom">
-    <div class="text-center mb-16">
-      <h2 class="text-gradient font-poppins font-bold mb-4">
+    <div class="text-center mb-16 animate-fade-in">
+      <h2 class="text-gradient font-poppins font-bold mb-4 animate-slide-up animation-delay-200">
         Experiencia Profesional
       </h2>
-      <p class="text-text-secondary text-lg max-w-2xl mx-auto">
-        Mi trayectoria profesional y proyectos más destacados
+      <h3 class="text-3xl text-text-primary font-poppins font-semibold mb-6 animate-slide-up animation-delay-400">
+        Mi Trayectoria Laboral
+      </h3>
+      <p class="text-text-secondary max-w-2xl mx-auto animate-slide-up animation-delay-600">
+        He tenido el privilegio de trabajar en empresas innovadoras y proyectos 
+        desafiantes que me han permitido crecer como desarrollador y líder técnico.
       </p>
     </div>
     
-    <div class="max-w-4xl mx-auto">
+    <!-- Timeline de experiencias -->
+    <div class="relative">
+      <!-- Línea del tiempo -->
+      <div class="absolute left-8 md:left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-secondary to-blue-400"></div>
       
-      <!-- Timeline de experiencia -->
+      <!-- Experiencias -->
       <div class="space-y-12">
-        
-        <!-- Experiencia 1 -->
-        <div class="experience-item flex flex-col md:flex-row gap-8 animate-fade-in">
-          <div class="md:w-1/3">
-            <div class="sticky top-8">
-              <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-                <h3 class="text-xl font-poppins font-semibold text-text-primary mb-2">
-                  Senior Fullstack Developer
-                </h3>
-                <p class="text-secondary font-roboto-mono mb-2">TechCorp Solutions</p>
-                <p class="text-text-secondary text-sm">2022 - Presente</p>
-              </div>
-            </div>
-          </div>
+        <div *ngFor="let experience of experiences; let i = index" 
+             class="relative animate-slide-up"
+             [style.animation-delay]="(i * 200) + 'ms'">
           
-          <div class="md:w-2/3">
-            <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-              <p class="text-text-secondary mb-4">
-                Liderando el desarrollo de aplicaciones web y móviles utilizando Angular, Node.js y React Native. 
-                Implementando arquitecturas escalables y mentorando equipos de desarrollo junior.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">Angular</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">Node.js</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">MongoDB</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">Docker</span>
+          <!-- Punto del timeline -->
+          <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-secondary rounded-full border-4 border-primary z-10"></div>
+          
+          <!-- Contenido -->
+          <div class="ml-16 md:ml-0 md:w-5/12" 
+               [ngClass]="{'md:ml-auto md:mr-0': i % 2 === 0, 'md:ml-0': i % 2 !== 0}">
+            
+            <div class="card hover:border-secondary transition-all duration-300">
+              <!-- Header -->
+              <div class="flex items-start space-x-4 mb-4">
+                <img [src]="experience.logo" [alt]="experience.company" 
+                     class="w-12 h-12 rounded-lg object-cover">
+                <div class="flex-1">
+                  <h4 class="text-xl text-text-primary font-poppins font-semibold">
+                    {{ experience.position }}
+                  </h4>
+                  <p class="text-secondary font-medium">{{ experience.company }}</p>
+                  <p class="text-text-secondary text-sm">{{ experience.period }}</p>
+                </div>
+              </div>
+              
+              <!-- Descripción -->
+              <p class="text-text-secondary mb-4">{{ experience.description }}</p>
+              
+              <!-- Tecnologías -->
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span *ngFor="let tech of experience.technologies" 
+                      class="px-3 py-1 bg-hover-detail text-secondary text-sm rounded-full border border-gray-700">
+                  {{ tech }}
+                </span>
+              </div>
+              
+              <!-- Logros -->
+              <div class="space-y-2">
+                <h5 class="text-text-primary font-medium">Logros Principales:</h5>
+                <ul class="list-disc list-inside text-text-secondary text-sm space-y-1">
+                  <li *ngFor="let achievement of experience.achievements">
+                    {{ achievement }}
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
-        
-        <!-- Experiencia 2 -->
-        <div class="experience-item flex flex-col md:flex-row gap-8 animate-fade-in">
-          <div class="md:w-1/3">
-            <div class="sticky top-8">
-              <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-                <h3 class="text-xl font-poppins font-semibold text-text-primary mb-2">
-                  Fullstack Developer
-                </h3>
-                <p class="text-secondary font-roboto-mono mb-2">Digital Innovations</p>
-                <p class="text-text-secondary text-sm">2020 - 2022</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="md:w-2/3">
-            <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-              <p class="text-text-secondary mb-4">
-                Desarrollo de aplicaciones web responsivas y APIs RESTful. Trabajé en proyectos de e-commerce 
-                y sistemas de gestión empresarial utilizando React, Python y MySQL.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">React</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">Python</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">MySQL</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">AWS</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Experiencia 3 -->
-        <div class="experience-item flex flex-col md:flex-row gap-8 animate-fade-in">
-          <div class="md:w-1/3">
-            <div class="sticky top-8">
-              <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-                <h3 class="text-xl font-poppins font-semibold text-text-primary mb-2">
-                  Mobile Developer
-                </h3>
-                <p class="text-secondary font-roboto-mono mb-2">AppStudio Mobile</p>
-                <p class="text-text-secondary text-sm">2018 - 2020</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="md:w-2/3">
-            <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-              <p class="text-text-secondary mb-4">
-                Desarrollo de aplicaciones móviles nativas para Android e iOS, así como aplicaciones 
-                cross-platform con Flutter y React Native. Enfoque en UX/UI y performance.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">Flutter</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">React Native</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">Android</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">Firebase</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Experiencia 4 -->
-        <div class="experience-item flex flex-col md:flex-row gap-8 animate-fade-in">
-          <div class="md:w-1/3">
-            <div class="sticky top-8">
-              <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-                <h3 class="text-xl font-poppins font-semibold text-text-primary mb-2">
-                  Junior Developer
-                </h3>
-                <p class="text-secondary font-roboto-mono mb-2">StartUpTech</p>
-                <p class="text-text-secondary text-sm">2016 - 2018</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="md:w-2/3">
-            <div class="bg-hover-detail p-6 rounded-xl border border-gray-800">
-              <p class="text-text-secondary mb-4">
-                Primeros pasos en el desarrollo web con HTML, CSS y JavaScript. Participé en el desarrollo 
-                de sitios web corporativos y aplicaciones web básicas.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">HTML</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">CSS</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">JavaScript</span>
-                <span class="px-3 py-1 bg-secondary bg-opacity-20 text-secondary text-sm rounded-full font-roboto-mono">PHP</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        
       </div>
-      
     </div>
   </div>
 </section>

@@ -7,4 +7,10 @@ import { Component } from '@angular/core';
   standalone: false
 })
 export class FooterComponent {
+  scrollToTop(): void {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
 }

@@ -1,146 +1,107 @@
-<section id="skills" class="section-padding bg-hover-detail">
+<section id="skills" class="section-padding bg-primary">
   <div class="container-custom">
-    <div class="text-center mb-16">
-      <h2 class="text-gradient font-poppins font-bold mb-4">
-        Habilidades & Tecnologías
+    <div class="text-center mb-16 animate-fade-in">
+      <h2 class="text-gradient font-poppins font-bold mb-4 animate-slide-up animation-delay-200">
+        Habilidades Técnicas
       </h2>
-      <p class="text-text-secondary text-lg max-w-2xl mx-auto">
-        Tecnologías y herramientas que utilizo para crear soluciones innovadoras y escalables
+      <h3 class="text-3xl text-text-primary font-poppins font-semibold mb-6 animate-slide-up animation-delay-400">
+        Tecnologías y Herramientas
+      </h3>
+      <p class="text-text-secondary max-w-2xl mx-auto animate-slide-up animation-delay-600">
+        He desarrollado experiencia en una amplia gama de tecnologías modernas, 
+        desde frontend hasta backend, bases de datos y herramientas de desarrollo.
       </p>
     </div>
     
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    <!-- Categorías de habilidades -->
+    <div class="space-y-12">
+      <!-- Frontend -->
+      <div class="animate-slide-up">
+        <h4 class="text-2xl text-text-primary font-poppins font-semibold mb-6 text-center animate-slide-up animation-delay-200">
+          Frontend Development
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div *ngFor="let skill of frontendSkills; let i = index" 
+               class="skill-card animate-scale-in"
+               [style.animation-delay]="(i * 100) + 'ms'">
+            <div class="text-4xl mb-3">{{ skill.icon }}</div>
+            <div class="text-sm text-text-primary font-medium mb-2">{{ skill.name }}</div>
+            <div class="w-full bg-hover-detail rounded-full h-2">
+              <div 
+                class="bg-gradient-to-r from-secondary to-blue-400 h-2 rounded-full transition-all duration-1000"
+                [style.width.%]="skill.level"
+              ></div>
+            </div>
+            <div class="text-xs text-text-secondary mt-1">{{ skill.level }}%</div>
+          </div>
+        </div>
+      </div>
       
       <!-- Backend -->
-      <div class="skill-category">
-        <h3 class="text-xl font-poppins font-semibold text-text-primary mb-6 text-center">
-          Backend
-        </h3>
-        <div class="space-y-4">
-          <div class="skill-item" data-tech="Node.js">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">N</span>
+      <div class="animate-slide-up animation-delay-200">
+        <h4 class="text-2xl text-text-primary font-poppins font-semibold mb-6 text-center animate-slide-up animation-delay-400">
+          Backend Development
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div *ngFor="let skill of backendSkills; let i = index" 
+               class="skill-card animate-scale-in"
+               [style.animation-delay]="(i * 100) + 'ms'">
+            <div class="text-4xl mb-3">{{ skill.icon }}</div>
+            <div class="text-sm text-text-primary font-medium mb-2">{{ skill.name }}</div>
+            <div class="w-full bg-hover-detail rounded-full h-2">
+              <div 
+                class="bg-gradient-to-r from-secondary to-blue-400 h-2 rounded-full transition-all duration-1000"
+                [style.width.%]="skill.level"
+              ></div>
             </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">Node.js</span>
-          </div>
-          
-          <div class="skill-item" data-tech="Python">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">P</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">Python</span>
-          </div>
-          
-          <div class="skill-item" data-tech="C#">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">C#</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">C#</span>
+            <div class="text-xs text-text-secondary mt-1">{{ skill.level }}%</div>
           </div>
         </div>
       </div>
       
-      <!-- Frontend -->
-      <div class="skill-category">
-        <h3 class="text-xl font-poppins font-semibold text-text-primary mb-6 text-center">
-          Frontend
-        </h3>
-        <div class="space-y-4">
-          <div class="skill-item" data-tech="Angular">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">A</span>
+      <!-- Bases de Datos -->
+      <div class="animate-slide-up animation-delay-400">
+        <h4 class="text-2xl text-text-primary font-poppins font-semibold mb-6 text-center animate-slide-up animation-delay-600">
+          Bases de Datos
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div *ngFor="let skill of databaseSkills; let i = index" 
+               class="skill-card animate-scale-in"
+               [style.animation-delay]="(i * 100) + 'ms'">
+            <div class="text-4xl mb-3">{{ skill.icon }}</div>
+            <div class="text-sm text-text-primary font-medium mb-2">{{ skill.name }}</div>
+            <div class="w-full bg-hover-detail rounded-full h-2">
+              <div 
+                class="bg-gradient-to-r from-secondary to-blue-400 h-2 rounded-full transition-all duration-1000"
+                [style.width.%]="skill.level"
+              ></div>
             </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">Angular</span>
-          </div>
-          
-          <div class="skill-item" data-tech="ReactJS">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">R</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">ReactJS</span>
-          </div>
-          
-          <div class="skill-item" data-tech="HTML">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">H</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">HTML</span>
-          </div>
-          
-          <div class="skill-item" data-tech="SCSS">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">S</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">SCSS</span>
+            <div class="text-xs text-text-secondary mt-1">{{ skill.level }}%</div>
           </div>
         </div>
       </div>
       
-      <!-- Mobile & Cross-platform -->
-      <div class="skill-category">
-        <h3 class="text-xl font-poppins font-semibold text-text-primary mb-6 text-center">
-          Mobile
-        </h3>
-        <div class="space-y-4">
-          <div class="skill-item" data-tech="Flutter">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">F</span>
+      <!-- Herramientas -->
+      <div class="animate-slide-up animation-delay-600">
+        <h4 class="text-2xl text-text-primary font-poppins font-semibold mb-6 text-center animate-slide-up animation-delay-800">
+          Herramientas y DevOps
+        </h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div *ngFor="let skill of toolSkills; let i = index" 
+               class="skill-card animate-scale-in"
+               [style.animation-delay]="(i * 100) + 'ms'">
+            <div class="text-4xl mb-3">{{ skill.icon }}</div>
+            <div class="text-sm text-text-primary font-medium mb-2">{{ skill.name }}</div>
+            <div class="w-full bg-hover-detail rounded-full h-2">
+              <div 
+                class="bg-gradient-to-r from-secondary to-blue-400 h-2 rounded-full transition-all duration-1000"
+                [style.width.%]="skill.level"
+              ></div>
             </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">Flutter</span>
-          </div>
-          
-          <div class="skill-item" data-tech="React Native">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">RN</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">React Native</span>
-          </div>
-          
-          <div class="skill-item" data-tech="Android">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">A</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">Android</span>
+            <div class="text-xs text-text-secondary mt-1">{{ skill.level }}%</div>
           </div>
         </div>
       </div>
-      
-      <!-- Databases & DevOps -->
-      <div class="skill-category">
-        <h3 class="text-xl font-poppins font-semibold text-text-primary mb-6 text-center">
-          DevOps & DB
-        </h3>
-        <div class="space-y-4">
-          <div class="skill-item" data-tech="MySQL">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">M</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">MySQL</span>
-          </div>
-          
-          <div class="skill-item" data-tech="MongoDB">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">M</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">MongoDB</span>
-          </div>
-          
-          <div class="skill-item" data-tech="Linux">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">L</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">Linux</span>
-          </div>
-          
-          <div class="skill-item" data-tech="Windows Server">
-            <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center border border-gray-800 hover:border-secondary transition-all duration-300">
-              <span class="text-2xl font-bold text-secondary">W</span>
-            </div>
-            <span class="text-sm text-text-secondary font-roboto-mono">Windows Server</span>
-          </div>
-        </div>
-      </div>
-      
     </div>
   </div>
 </section>
